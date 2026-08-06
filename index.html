@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0f1115">
+  <title>GymFlow – Dein Trainingsbegleiter</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Hauptansichten ===== -->
+  <main id="main">
+
+    <!-- Start -->
+    <section class="view" id="view-home">
+      <header class="view-header">
+        <h1>GymFlow</h1>
+        <p class="subtitle" id="home-greeting">Bereit fürs Training?</p>
+      </header>
+
+      <div id="home-active-banner" class="hidden"></div>
+
+      <div class="stat-row" id="home-stats"></div>
+
+      <h2 class="section-title">Workout starten</h2>
+      <div id="home-plan-list" class="card-list"></div>
+      <button class="btn btn-ghost btn-block" id="btn-free-workout">
+        Freies Workout (ohne Plan)
+      </button>
+
+      <h2 class="section-title">Letztes Workout</h2>
+      <div id="home-last-workout"></div>
+    </section>
+
+    <!-- Aktives Workout -->
+    <section class="view" id="view-workout">
+      <header class="view-header workout-header">
+        <div>
+          <h1 id="workout-title">Workout</h1>
+          <p class="subtitle"><span id="workout-clock">0:00</span> · <span id="workout-sets-done">0 Sätze</span></p>
+        </div>
+        <button class="btn btn-danger-ghost" id="btn-cancel-workout">Abbrechen</button>
+      </header>
+      <div id="workout-exercises"></div>
+      <button class="btn btn-ghost btn-block" id="btn-workout-add-exercise">+ Übung hinzufügen</button>
+      <button class="btn btn-primary btn-block" id="btn-finish-workout">Workout beenden ✓</button>
+    </section>
+
+    <!-- Pläne -->
+    <section class="view" id="view-plans">
+      <header class="view-header">
+        <h1>Trainingspläne</h1>
+        <p class="subtitle">Fertige Pläne oder dein eigener Baukasten</p>
+      </header>
+      <button class="btn btn-primary btn-block" id="btn-new-plan">+ Neuen Plan erstellen</button>
+      <h2 class="section-title">Meine Pläne</h2>
+      <div id="plans-custom" class="card-list"></div>
+      <h2 class="section-title">Vorlagen</h2>
+      <div id="plans-builtin" class="card-list"></div>
+    </section>
+
+    <!-- Plan-Editor -->
+    <section class="view" id="view-plan-editor">
+      <header class="view-header workout-header">
+        <div>
+          <h1 id="editor-title">Plan erstellen</h1>
+          <p class="subtitle">Übungen antippen &amp; per Griff ⠿ sortieren</p>
+        </div>
+        <button class="btn btn-ghost" id="btn-editor-back">Zurück</button>
+      </header>
+      <label class="field">
+        <span>Name des Plans</span>
+        <input type="text" id="editor-name" placeholder="z.B. Push Day" maxlength="40">
+      </label>
+      <h2 class="section-title">Übungen im Plan</h2>
+      <div id="editor-items" class="editor-list"></div>
+      <p class="empty-hint hidden" id="editor-empty">Noch keine Übungen – füge unten welche hinzu.</p>
+      <button class="btn btn-ghost btn-block" id="btn-editor-add">+ Übung hinzufügen</button>
+      <button class="btn btn-primary btn-block" id="btn-editor-save">Plan speichern</button>
+      <button class="btn btn-danger-ghost btn-block hidden" id="btn-editor-delete">Plan löschen</button>
+    </section>
+
+    <!-- Übungen -->
+    <section class="view" id="view-exercises">
+      <header class="view-header">
+        <h1>Übungen</h1>
+        <p class="subtitle">Deine Übungsbibliothek</p>
+      </header>
+      <input type="search" id="exercise-search" class="search-input" placeholder="Übung suchen…">
+      <div class="chip-row" id="exercise-filters"></div>
+      <div id="exercise-list" class="card-list"></div>
+      <button class="btn btn-ghost btn-block" id="btn-new-exercise">+ Eigene Übung anlegen</button>
+    </section>
+
+    <!-- Fortschritt -->
+    <section class="view" id="view-progress">
+      <header class="view-header">
+        <h1>Fortschritt</h1>
+        <p class="subtitle">Deine Entwicklung im Überblick</p>
+      </header>
+      <div class="stat-row" id="progress-stats"></div>
+
+      <h2 class="section-title">Übungs-Fortschritt</h2>
+      <select id="progress-exercise-select" class="select-input"></select>
+      <div id="progress-chart-box" class="chart-box"></div>
+
+      <h2 class="section-title">Verlauf</h2>
+      <div id="progress-history" class="card-list"></div>
+    </section>
+  </main>
+
+  <!-- ===== Pausen-Timer (Overlay unten) ===== -->
+  <div id="rest-timer" class="rest-timer hidden">
+    <div class="rest-timer-inner">
+      <div class="rest-ring">
+        <svg viewBox="0 0 100 100">
+          <circle class="ring-bg" cx="50" cy="50" r="44"></circle>
+          <circle class="ring-fg" id="rest-ring-fg" cx="50" cy="50" r="44"></circle>
+        </svg>
+        <span id="rest-time-label">1:30</span>
+      </div>
+      <div class="rest-timer-info">
+        <strong>Satzpause</strong>
+        <div class="rest-timer-actions">
+          <button class="btn btn-mini" id="btn-rest-minus">−15s</button>
+          <button class="btn btn-mini" id="btn-rest-plus">+15s</button>
+          <button class="btn btn-mini btn-skip" id="btn-rest-skip">Überspringen</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Übungs-Auswahl (Modal) ===== -->
+  <div id="picker-modal" class="modal hidden">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <h2>Übung wählen</h2>
+      <input type="search" id="picker-search" class="search-input" placeholder="Suchen…">
+      <div class="chip-row" id="picker-filters"></div>
+      <div id="picker-list" class="picker-list"></div>
+      <button class="btn btn-ghost btn-block" id="btn-picker-close">Schließen</button>
+    </div>
+  </div>
+
+  <!-- ===== Eigene Übung (Modal) ===== -->
+  <div id="exercise-modal" class="modal hidden">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <h2>Eigene Übung</h2>
+      <label class="field">
+        <span>Name</span>
+        <input type="text" id="ex-form-name" placeholder="z.B. Facepulls" maxlength="40">
+      </label>
+      <label class="field">
+        <span>Muskelgruppe</span>
+        <select id="ex-form-muscle" class="select-input"></select>
+      </label>
+      <label class="field">
+        <span>Equipment</span>
+        <select id="ex-form-equipment" class="select-input">
+          <option>Langhantel</option>
+          <option>Kurzhantel</option>
+          <option>Maschine</option>
+          <option>Kabelzug</option>
+          <option>Körpergewicht</option>
+          <option>Sonstiges</option>
+        </select>
+      </label>
+      <button class="btn btn-primary btn-block" id="btn-ex-form-save">Speichern</button>
+      <button class="btn btn-ghost btn-block" id="btn-ex-form-close">Abbrechen</button>
+    </div>
+  </div>
+
+  <!-- ===== Workout-Zusammenfassung (Modal) ===== -->
+  <div id="summary-modal" class="modal hidden">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <h2>💪 Stark!</h2>
+      <div id="summary-content"></div>
+      <button class="btn btn-primary btn-block" id="btn-summary-close">Fertig</button>
+    </div>
+  </div>
+
+  <!-- ===== Bottom Navigation ===== -->
+  <nav class="bottom-nav">
+    <button data-view="home" class="nav-btn active">
+      <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6H10v6H6v-9H3z"/></svg>
+      <span>Start</span>
+    </button>
+    <button data-view="plans" class="nav-btn">
+      <svg viewBox="0 0 24 24"><path d="M4 5h16v3H4zm0 5.5h16v3H4zM4 16h16v3H4z"/></svg>
+      <span>Pläne</span>
+    </button>
+    <button data-view="exercises" class="nav-btn">
+      <svg viewBox="0 0 24 24"><path d="M3 10h2v4H3zm16 0h2v4h-2zM6 8h2v8H6zm10 0h2v8h-2zm-7 3h6v2H9z"/></svg>
+      <span>Übungen</span>
+    </button>
+    <button data-view="progress" class="nav-btn">
+      <svg viewBox="0 0 24 24"><path d="M4 19V10h3v9zm6.5 0V5h3v14zM17 19v-6h3v6z"/></svg>
+      <span>Fortschritt</span>
+    </button>
+  </nav>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
