@@ -94,7 +94,8 @@ const BUILTIN_PLANS = [
     builtin: true,
     items: [
       ["kniebeugen", 4, 8], ["beinpresse", 3, 12], ["rdl", 3, 10],
-      ["beinbeuger", 3, 12], ["hip-thrust", 3, 10], ["wadenheben", 4, 15],
+      ["beinbeuger", 3, 12], ["hip-thrust", 3, 10], ["abduktoren", 3, 15],
+      ["adduktoren", 3, 15], ["wadenheben", 4, 15],
     ],
   },
   {
