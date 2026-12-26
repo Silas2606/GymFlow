@@ -28,6 +28,8 @@ const BUILTIN_EXERCISES = [
   { id: "ausfallschritte",     name: "Ausfallschritte",          muscle: "Beine",     equipment: "Kurzhantel" },
   { id: "beinstrecker",        name: "Beinstrecker",             muscle: "Beine",     equipment: "Maschine" },
   { id: "beinbeuger",          name: "Beinbeuger",               muscle: "Beine",     equipment: "Maschine" },
+  { id: "abduktoren",          name: "Abduktoren",               muscle: "Beine",     equipment: "Maschine" },
+  { id: "adduktoren",          name: "Adduktoren",               muscle: "Beine",     equipment: "Maschine" },
   { id: "wadenheben",          name: "Wadenheben",               muscle: "Beine",     equipment: "Maschine" },
   // Po
   { id: "hip-thrust",          name: "Hip Thrust",               muscle: "Po",        equipment: "Langhantel" },
